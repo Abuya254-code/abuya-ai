@@ -25,3 +25,11 @@ def chat(request: ChatRequest):
         "reply": "Hello! Welcome to Abuya AI.",
         "message_received": request.message
     }
+@app.get("/health")
+def health():
+    return {
+        "status": "healthy",
+        "project": "Abuya AI",
+        "version": "0.1.0"
+    }
+
