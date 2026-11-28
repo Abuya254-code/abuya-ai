@@ -1,6 +1,7 @@
 
 from fastapi import FastAPI
 from pydantic import BaseModel
+from ai_engine import generate_reply
 
 app = FastAPI(
     title="Abuya AI",
@@ -21,10 +22,12 @@ def home():
 
 @app.post("/chat")
 def chat(request: ChatRequest):
+    reply = generate_reply(request.message)
     return {
-        "reply": "Hello! Welcome to Abuya AI.",
+        "reply": reply,
         "message_received": request.message
     }
+
 @app.get("/health")
 def health():
     return {
@@ -32,4 +35,5 @@ def health():
         "project": "Abuya AI",
         "version": "0.1.0"
     }
+
 
