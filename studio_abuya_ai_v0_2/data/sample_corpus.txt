@@ -1,0 +1,17 @@
+Abuya AI is an artificial intelligence research project.
+Studio Abuya AI brings five AI systems together.
+Abuya Nexus L is the language model.
+Abuya Nexus I is the image model.
+Abuya Nexus V is the voice model.
+Abuya Nexus X is the video model.
+Abuya Nexus M is the music model.
+
+Artificial intelligence can help people learn.
+Language models process and generate text.
+Images can communicate ideas visually.
+Voice technology works with spoken language.
+Video combines images and motion.
+Music can express creativity and emotion.
+
+Abuya AI aims to build useful and responsible AI technology.
+Learning, testing and improving are important parts of development.
