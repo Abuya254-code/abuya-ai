@@ -9,7 +9,7 @@ from fastapi.testclient import TestClient
 import main
 
 
-class VoiceApiTests(unittest.TestCase):
+class AbuyaApiTests(unittest.TestCase):
     def setUp(self):
         self.client = TestClient(main.app)
 
@@ -17,6 +17,32 @@ class VoiceApiTests(unittest.TestCase):
         response = self.client.get("/health")
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json()["project"], "Abuya AI")
+        self.assertEqual(response.json()["video_service"], "scene planner only")
+
+    def test_video_plan_creates_scenes_for_two_minutes(self):
+        response = self.client.post(
+            "/video/plan",
+            json={"prompt": "A journey across Kenya", "duration_seconds": 120},
+        )
+        self.assertEqual(response.status_code, 200)
+        body = response.json()
+        self.assertEqual(body["scene_count"], 15)
+        self.assertEqual(sum(scene["duration_seconds"] for scene in body["scenes"]), 120)
+        self.assertFalse(body["generation_connected"])
+
+    def test_video_plan_rejects_duration_over_two_minutes(self):
+        response = self.client.post(
+            "/video/plan",
+            json={"prompt": "A story", "duration_seconds": 121},
+        )
+        self.assertEqual(response.status_code, 422)
+
+    def test_video_plan_rejects_blank_prompt(self):
+        response = self.client.post(
+            "/video/plan",
+            json={"prompt": "   ", "duration_seconds": 30},
+        )
+        self.assertEqual(response.status_code, 422)
 
     def test_voice_styles_are_available(self):
         response = self.client.get("/voice/styles")
