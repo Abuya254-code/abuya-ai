@@ -19,6 +19,19 @@ class AbuyaApiTests(unittest.TestCase):
         self.assertEqual(response.json()["project"], "Abuya AI")
         self.assertEqual(response.json()["video_service"], "scene planner only")
 
+    def test_video_status_reports_provider_not_configured_by_default(self):
+        with patch.dict(os.environ, {}, clear=True):
+            response = self.client.get("/video/status")
+        self.assertEqual(response.status_code, 200)
+        body = response.json()
+        self.assertFalse(body["provider_configured"])
+        self.assertFalse(body["generation_available"])
+        self.assertEqual(body["maximum_project_duration_seconds"], 120)
+
+    def test_video_generate_returns_clear_not_configured_response(self):
+        response = self.client.post("/video/generate")
+        self.assertEqual(response.status_code, 503)
+        self.assertIn("not connected yet", response.json()["detail"])
     def test_video_plan_creates_scenes_for_two_minutes(self):
         response = self.client.post(
             "/video/plan",
