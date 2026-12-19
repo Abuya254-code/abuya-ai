@@ -34,7 +34,7 @@ def main():
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.learning_rate)
 
     def batch(source):
-        starts = torch.randint(0, len(source) - args.block_size - 1, (args.batch_size,))
+        starts = torch.randint(0, len(source) - args.block_size, (args.batch_size,))
         x = torch.stack([source[i:i + args.block_size] for i in starts]).to(device)
         y = torch.stack([source[i + 1:i + args.block_size + 1] for i in starts]).to(device)
         return x, y
