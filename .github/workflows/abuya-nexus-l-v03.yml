@@ -35,6 +35,21 @@ jobs:
           assert "/music/brief" in routes
           print("Abuya Nexus V, X and M API routes registered.")
           PY
+      - name: Run Nexus X architecture smoke test
+        run: |
+          python - <<'PY'
+          import sys
+          import torch
+          sys.path.insert(0, "nexus_x_v0_1")
+          from model import AbuyaNexusX
+
+          model = AbuyaNexusX(frames=8, height=32, width=32)
+          tokens = torch.randint(1, 257, (2, 12))
+          video = model(tokens)
+          assert video.shape == (2, 8, 3, 32, 32)
+          assert torch.isfinite(video).all()
+          print("Nexus X V0.1 architecture smoke test passed.")
+          PY
       - name: Compile language model files
         run: python -m compileall -q studio_abuya_ai_v0_3
       - name: Audit training corpus
