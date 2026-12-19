@@ -40,6 +40,28 @@ loaded into it. It is still untrained and outputs low-resolution tensors, not
 finished videos. The automated tests check tensor shape, value range and input
 validation; they do not establish visual quality or prompt understanding.
 
+## V0.2 training and inference
+
+V0.2 has its own training and inference entry points. It uses the same JSONL
+clip manifest described above, but saves a separately labelled V0.2 checkpoint.
+
+Train after preparing the dataset:
+
+```bash
+python nexus_x_v0_1/train_v02.py --manifest nexus_x_v0_1/data/train.jsonl --steps 100
+```
+
+Export inspection frames:
+
+```bash
+python nexus_x_v0_1/infer_v02.py --checkpoint nexus_x_v0_1/checkpoints/nexus_x_v0_2.pt --prompt "A red kite flying over a green field" --output nexus_x_v02_output
+```
+
+V0.1 and V0.2 checkpoints are not interchangeable. Keep validation clips
+separate from training clips. A successful training run only means the
+optimization code ran; it does not guarantee convincing or prompt-faithful
+video. No sample dataset or trained checkpoint is included in this repository.
+
 ## Training, inference and evaluation
 
 The dataset manifest is JSON Lines. Each record contains a non-empty `prompt`
