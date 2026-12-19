@@ -72,5 +72,5 @@ def main():
     print("Audit passed: basic Q&A structure checks are clean.")
 
 
-if __module__ == "__main__":
+if __name__ == "__main__":
     main()
