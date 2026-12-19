@@ -2,3 +2,4 @@ fastapi
 uvicorn
 pydantic
 edge-tts>=7.4.2
+httpx>=0.27
