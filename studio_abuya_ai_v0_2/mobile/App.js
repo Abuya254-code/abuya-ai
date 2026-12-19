@@ -48,6 +48,13 @@ export default function App() {
   const [duration, setDuration] = useState(30);
   const [scenes, setScenes] = useState([]);
   const [status, setStatus] = useState("No scene plan yet.");
+  const [voiceText, setVoiceText] = useState("");
+  const [voiceStyle, setVoiceStyle] = useState("Narrator");
+  const [voiceStatus, setVoiceStatus] = useState("Voice generation is not connected yet.");
+  const [songIdea, setSongIdea] = useState("");
+  const [songGenre, setSongGenre] = useState("Pop");
+  const [songMood, setSongMood] = useState("Uplifting");
+  const [songStatus, setSongStatus] = useState("Music generation is not connected yet.");
 
   const plannedSeconds = useMemo(
     () => scenes.reduce((sum, scene) => sum + scene.seconds, 0),
@@ -146,18 +153,52 @@ export default function App() {
             )}
           </View>
         ) : selected === "Nexus V" ? (
-          <View style={styles.comingSoon}>
+          <View>
             <Text style={styles.heading}>NEXUS V · VOICE STUDIO</Text>
-            <Text style={styles.comingTitle}>Voice tools are next</Text>
-            <Text style={styles.sectionText}>The next build will add text-to-speech, voice selection, and audio preview controls.</Text>
-            <Text style={styles.note}>No voice generation service is connected yet.</Text>
+            <Text style={styles.sectionText}>Turn your own text into spoken audio. Choose a narration style and prepare your voice request.</Text>
+            <Text style={styles.label}>TEXT TO SPEAK</Text>
+            <TextInput style={styles.prompt} multiline textAlignVertical="top" placeholder="Write the words you want Abuya AI to speak..." placeholderTextColor="#888" value={voiceText} onChangeText={setVoiceText} />
+            <Text style={styles.label}>VOICE STYLE</Text>
+            <View style={styles.choiceRow}>
+              {["Narrator", "Friendly", "News", "Calm"].map(value => (
+                <TouchableOpacity key={value} style={[styles.choice, voiceStyle === value && styles.choiceActive]} onPress={() => setVoiceStyle(value)}>
+                  <Text style={[styles.choiceText, voiceStyle === value && styles.choiceTextActive]}>{value}</Text>
+                </TouchableOpacity>
+              ))}
+            </View>
+            <TouchableOpacity style={styles.primaryButton} onPress={() => setVoiceStatus(voiceText.trim() ? "Your voice request is prepared. Connect a speech service to create audio." : "Enter some text before preparing a voice request.")}>
+              <Text style={styles.primaryButtonText}>Prepare voice request</Text>
+            </TouchableOpacity>
+            <Text style={styles.status}>{voiceStatus}</Text>
+            <Text style={styles.note}>Audio playback and downloadable voice files will be added after a speech-generation service is connected.</Text>
           </View>
         ) : selected === "Nexus M" ? (
-          <View style={styles.comingSoon}>
-            <Text style={styles.heading}>NEXUS M · MUSIC STUDIO</Text>
-            <Text style={styles.comingTitle}>Song tools are planned</Text>
-            <Text style={styles.sectionText}>The next build will add song ideas, genre and mood choices, and a music generation workflow.</Text>
-            <Text style={styles.note}>No music generation service is connected yet.</Text>
+          <View>
+            <Text style={styles.heading}>NEXUS M · SONG STUDIO</Text>
+            <Text style={styles.sectionText}>Describe an original song, then choose its sound and mood.</Text>
+            <Text style={styles.label}>SONG IDEA</Text>
+            <TextInput style={styles.prompt} multiline textAlignVertical="top" placeholder="Example: An uplifting song about never giving up..." placeholderTextColor="#888" value={songIdea} onChangeText={setSongIdea} />
+            <Text style={styles.label}>GENRE</Text>
+            <View style={styles.choiceRow}>
+              {["Pop", "Afrobeat", "Hip-hop", "Acoustic"].map(value => (
+                <TouchableOpacity key={value} style={[styles.choice, songGenre === value && styles.choiceActive]} onPress={() => setSongGenre(value)}>
+                  <Text style={[styles.choiceText, songGenre === value && styles.choiceTextActive]}>{value}</Text>
+                </TouchableOpacity>
+              ))}
+            </View>
+            <Text style={styles.label}>MOOD</Text>
+            <View style={styles.choiceRow}>
+              {["Uplifting", "Peaceful", "Energetic", "Emotional"].map(value => (
+                <TouchableOpacity key={value} style={[styles.choice, songMood === value && styles.choiceActive]} onPress={() => setSongMood(value)}>
+                  <Text style={[styles.choiceText, songMood === value && styles.choiceTextActive]}>{value}</Text>
+                </TouchableOpacity>
+              ))}
+            </View>
+            <TouchableOpacity style={styles.primaryButton} onPress={() => setSongStatus(songIdea.trim() ? "Your song brief is prepared. Connect a music-generation service to create the track." : "Describe your song idea first.")}>
+              <Text style={styles.primaryButtonText}>Prepare song request</Text>
+            </TouchableOpacity>
+            <Text style={styles.status}>{songStatus}</Text>
+            <Text style={styles.note}>Music generation and audio export are not connected yet. We will use original song content.</Text>
           </View>
         ) : (
           <View style={styles.comingSoon}>
@@ -195,6 +236,11 @@ const styles = StyleSheet.create({
   durationActive: { backgroundColor: "#7653D6", borderColor: "#A78BFA" },
   durationText: { color: "#CCC", fontWeight: "bold" },
   durationTextActive: { color: "white" },
+  choiceRow: { flexDirection: "row", flexWrap: "wrap", marginBottom: 4 },
+  choice: { backgroundColor: "#202033", paddingVertical: 10, paddingHorizontal: 13, borderRadius: 9, borderWidth: 1, borderColor: "#34344A", marginRight: 7, marginBottom: 8 },
+  choiceActive: { backgroundColor: "#7653D6", borderColor: "#A78BFA" },
+  choiceText: { color: "#CCC", fontWeight: "bold", fontSize: 12 },
+  choiceTextActive: { color: "white" },
   primaryButton: { backgroundColor: "#7653D6", padding: 15, borderRadius: 11, alignItems: "center", marginTop: 17 },
   primaryButtonText: { color: "white", fontWeight: "bold", fontSize: 15 },
   status: { color: "#B8A9EB", marginTop: 11, lineHeight: 19 },
