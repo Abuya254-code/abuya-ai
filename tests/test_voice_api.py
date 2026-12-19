@@ -44,6 +44,37 @@ class AbuyaApiTests(unittest.TestCase):
         )
         self.assertEqual(response.status_code, 422)
 
+    def test_music_brief_prepares_original_song_direction(self):
+        response = self.client.post(
+            "/music/brief",
+            json={
+                "idea": "A hopeful song about chasing dreams",
+                "genre": "Afrobeat",
+                "mood": "Uplifting",
+                "duration_seconds": 120,
+            },
+        )
+        self.assertEqual(response.status_code, 200)
+        body = response.json()
+        self.assertEqual(body["genre"], "Afrobeat")
+        self.assertEqual(body["mood"], "Uplifting")
+        self.assertFalse(body["audio_generation_connected"])
+        self.assertIn("original", body["creative_direction"])
+
+    def test_music_brief_rejects_unknown_genre(self):
+        response = self.client.post(
+            "/music/brief",
+            json={"idea": "A song", "genre": "Unknown"},
+        )
+        self.assertEqual(response.status_code, 422)
+
+    def test_music_brief_rejects_blank_idea(self):
+        response = self.client.post(
+            "/music/brief",
+            json={"idea": "   "},
+        )
+        self.assertEqual(response.status_code, 422)
+
     def test_voice_styles_are_available(self):
         response = self.client.get("/voice/styles")
         self.assertEqual(response.status_code, 200)
