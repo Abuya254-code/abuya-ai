@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Trained model checkpoints (keep large binary weights out of Git)
+studio_abuya_ai_v0_3/checkpoints/
