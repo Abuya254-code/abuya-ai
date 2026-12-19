@@ -40,6 +40,16 @@ loaded into it. It is still untrained and outputs low-resolution tensors, not
 finished videos. The automated tests check tensor shape, value range and input
 validation; they do not establish visual quality or prompt understanding.
 
+## Preparing a dataset from your own clips
+
+Install ffmpeg and ffprobe on the computer or server where dataset preparation will run. Then extract eight evenly spaced frames from a video you own or have permission to use:
+
+```bash
+python nexus_x_v0_1/prepare_dataset.py --video path/to/your_clip.mp4 --prompt "A dog running across a grassy field"
+```
+
+The tool saves PNG frames under `nexus_x_v0_1/data/frames/clip_001` and appends a record to `nexus_x_v0_1/data/train.jsonl`. Change `--output-dir` for each new clip so existing frames are not overwritten. Describe the clip accurately, inspect the extracted frames, and run the dataset audit before training. Keep validation clips in a separate manifest and do not put the same clip in both training and validation sets.
+
 ## V0.2 training and inference
 
 V0.2 has its own training and inference entry points. It uses the same JSONL
