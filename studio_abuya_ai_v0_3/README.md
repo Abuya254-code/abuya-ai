@@ -16,6 +16,13 @@ Put plain-text training material in `studio_abuya_ai_v0_3/data/corpus.txt`. Use 
 From the repository root:
 `python studio_abuya_ai_v0_3/train.py --data studio_abuya_ai_v0_3/data/corpus.txt`
 
+Training creates a local checkpoint in the ignored `studio_abuya_ai_v0_3/checkpoints/` folder. Checkpoints are not committed to Git because model weights can become large. You can change the destination with `--output` and set a repeatable random seed with `--seed`.
+
+For a quick pipeline test, use a small step count only after installing the requirements:
+`python studio_abuya_ai_v0_3/train.py --steps 5 --batch-size 2 --block-size 64`
+
+This short run only checks that training and checkpoint saving work; it does not create a useful assistant. The current 1,000 Q&A examples are a prototype dataset, not enough by themselves to train a capable general-purpose model. Review and expand the data with accurate, permitted material before serious training.
+
 ## Generate
 `python studio_abuya_ai_v0_3/generate.py --prompt "Hello Abuya" --checkpoint studio_abuya_ai_v0_3/checkpoints/latest.pt`
 
