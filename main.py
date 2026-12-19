@@ -12,7 +12,7 @@ from voice_engine import VOICE_PRESETS, create_speech_file
 app = FastAPI(
     title="Abuya AI",
     description="Independent AI research and development platform",
-    version="0.4.0"
+    version="0.5.0"
 )
 
 
@@ -25,11 +25,50 @@ class VoiceRequest(BaseModel):
     style: str = Field(default="Narrator", pattern="^(Narrator|Friendly|News|Calm)$")
 
 
+class VideoPlanRequest(BaseModel):
+    prompt: str = Field(min_length=1, max_length=2000)
+    duration_seconds: int = Field(default=30, ge=15, le=120)
+
+
+def build_video_plan(prompt: str, duration_seconds: int):
+    titles = [
+        "Opening shot", "Introduce the subject", "Build the story",
+        "A closer look", "The main moment", "A change of scene",
+        "Show the details", "The turning point", "Final sequence",
+        "Closing shot", "End card", "Final moment"
+    ]
+    clean_prompt = prompt.strip()
+    scene_count = (duration_seconds + 7) // 8
+    scenes = []
+    remaining = duration_seconds
+
+    for index in range(scene_count):
+        seconds = min(8, remaining)
+        if index == 0:
+            description = f"Establish the setting and introduce: {clean_prompt}"
+        elif index == scene_count - 1:
+            description = "Bring the story to a clear, satisfying ending."
+        else:
+            description = (
+                f"Continue the story of {clean_prompt}. Keep the same characters, "
+                "visual style and setting consistent."
+            )
+        scenes.append({
+            "scene_number": index + 1,
+            "title": titles[index % len(titles)],
+            "duration_seconds": seconds,
+            "description": description
+        })
+        remaining -= seconds
+
+    return scenes
+
+
 @app.get("/")
 def home():
     return {
         "name": "Abuya AI",
-        "version": "0.4.0",
+        "version": "0.5.0",
         "status": "online"
     }
 
@@ -48,8 +87,10 @@ def health():
     return {
         "status": "healthy",
         "project": "Abuya AI",
-        "version": "0.4.0",
-        "voice_service": "edge-tts adapter"
+        "version": "0.5.0",
+        "voice_service": "edge-tts adapter",
+        "video_service": "scene planner only",
+        "music_service": "not connected"
     }
 
 
@@ -81,3 +122,20 @@ async def generate_voice(request: VoiceRequest):
         background=BackgroundTask(path.unlink, missing_ok=True),
         headers={"X-Abuya-Voice-Style": request.style}
     )
+
+
+@app.post("/video/plan")
+def video_plan(request: VideoPlanRequest):
+    if not request.prompt.strip():
+        raise HTTPException(status_code=422, detail="Video idea cannot be blank.")
+
+    scenes = build_video_plan(request.prompt, request.duration_seconds)
+    return {
+        "project": "Abuya AI",
+        "status": "plan_created",
+        "generation_connected": False,
+        "duration_seconds": request.duration_seconds,
+        "scene_count": len(scenes),
+        "scenes": scenes,
+        "notice": "This endpoint creates a scene plan only. It does not generate video files."
+    }
