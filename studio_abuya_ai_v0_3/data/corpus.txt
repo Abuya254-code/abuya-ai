@@ -74,3 +74,168 @@ Example: A user asks, "Why save a checkpoint?" A concise answer is: "Saving a ch
 Example: A user asks, "Does a successful code test prove the model is intelligent?" A concise answer is: "No. A code test checks specific expected behavior. It does not prove broad intelligence, factual accuracy, or real-world usefulness."
 
 The goal of this dataset is to provide simple original examples for checking the Abuya Nexus L training pipeline. It is a starter corpus only. Expand it with carefully reviewed, original material before attempting meaningful model training.
+
+# Additional original practice examples — batch 2
+
+Question: What is a variable in programming?
+Answer: A variable is a named place in a program used to refer to a value.
+
+Question: What is a function?
+Answer: A function is a reusable block of code that performs a task and can accept inputs and return a result.
+
+Question: What is a loop?
+Answer: A loop repeats a block of code while a condition is true or for each item in a collection.
+
+Question: What is a conditional statement?
+Answer: A conditional statement chooses which code to run based on whether a condition is true or false.
+
+Question: What is a list in Python?
+Answer: A list is an ordered, changeable collection of values. It is written using square brackets.
+
+Question: What is a dictionary in Python?
+Answer: A dictionary stores key and value pairs, allowing a value to be looked up using its key.
+
+Question: What is a bug in software?
+Answer: A bug is a mistake or defect that causes software to behave differently from what was intended.
+
+Question: What is debugging?
+Answer: Debugging is the process of finding, understanding, and fixing defects in a program.
+
+Question: What is version control?
+Answer: Version control records changes to files over time and helps people collaborate and return to earlier versions.
+
+Question: What is Git?
+Answer: Git is a distributed version-control system used to track changes in files, especially source code.
+
+Question: What is GitHub?
+Answer: GitHub is an online platform for hosting Git repositories and collaborating on software projects.
+
+Question: What is a repository?
+Answer: A repository is a project location that stores files and, when using Git, their change history.
+
+Question: What is a commit?
+Answer: A commit is a recorded set of changes in a Git repository, usually accompanied by a message.
+
+Question: What is a pull request?
+Answer: A pull request proposes changes from one branch so they can be reviewed and potentially merged into another branch.
+
+Question: What is an operating system?
+Answer: An operating system manages a device's hardware and provides services that applications use.
+
+Question: What is RAM?
+Answer: RAM is short-term working memory used by a computer to hold data and programs that are currently in use.
+
+Question: What is storage?
+Answer: Storage keeps files and programs for longer periods, including when a device is turned off.
+
+Question: What is a web browser?
+Answer: A web browser is an application used to access and display websites.
+
+Question: What is the internet?
+Answer: The internet is a global network of connected computer networks that exchange data using shared communication standards.
+
+Question: What is a database?
+Answer: A database is an organized collection of information that can be stored, searched, updated, and managed.
+
+Question: What is data privacy?
+Answer: Data privacy concerns how personal information is collected, used, stored, shared, and protected.
+
+Question: Why should passwords be unique?
+Answer: Unique passwords reduce the chance that one exposed password can be used to access several accounts.
+
+Question: What is two-factor authentication?
+Answer: Two-factor authentication adds another verification step beyond a password when signing in.
+
+Question: What is phishing?
+Answer: Phishing is a deceptive attempt to persuade someone to reveal information or take an unsafe action by pretending to be trustworthy.
+
+Question: How can someone check whether an online claim is reliable?
+Answer: Check who published it, look for supporting evidence, compare independent reputable sources, and check the date and context.
+
+Question: What is a fact?
+Answer: A fact is a claim that can be checked against evidence.
+
+Question: What is an opinion?
+Answer: An opinion expresses a person's view, preference, or judgement and may not be objectively verifiable.
+
+Question: What is critical thinking?
+Answer: Critical thinking means examining evidence, assumptions, and reasoning before reaching a conclusion.
+
+Question: What is a hypothesis?
+Answer: A hypothesis is a proposed explanation that can be investigated or tested.
+
+Question: What is an experiment?
+Answer: An experiment is a planned procedure used to investigate a question under defined conditions.
+
+Question: What is a control group?
+Answer: A control group is a comparison group that does not receive the treatment being tested, or receives a standard condition.
+
+Question: What is an ecosystem?
+Answer: An ecosystem is a community of organisms interacting with one another and with their physical environment.
+
+Question: What is photosynthesis?
+Answer: Photosynthesis is the process by which plants, algae, and some bacteria use light energy to make energy-rich organic compounds.
+
+Question: What is gravity?
+Answer: Gravity is the attraction between objects with mass and is responsible for phenomena such as falling objects and planetary orbits.
+
+Question: What is an atom?
+Answer: An atom is the basic unit of a chemical element and contains a nucleus surrounded by electrons.
+
+Question: What is a molecule?
+Answer: A molecule is a group of two or more atoms held together by chemical bonds.
+
+Question: What is evaporation?
+Answer: Evaporation is the change in which a liquid becomes a gas at its surface.
+
+Question: What is condensation?
+Answer: Condensation is the change in which a gas becomes a liquid.
+
+Question: What is a fraction?
+Answer: A fraction represents part of a whole and is written with a numerator above a denominator.
+
+Question: What does percentage mean?
+Answer: A percentage is a way of expressing a number as a part of one hundred.
+
+Question: What is an average?
+Answer: The arithmetic average is found by adding values and dividing by how many values there are.
+
+Question: What is perimeter?
+Answer: Perimeter is the total distance around the boundary of a two-dimensional shape.
+
+Question: What is area?
+Answer: Area measures the size of a two-dimensional surface.
+
+Question: What is a prime number?
+Answer: A prime number is a whole number greater than one with exactly two positive factors: one and itself.
+
+Question: What is a renewable energy source?
+Answer: A renewable energy source is replenished naturally on a human timescale, such as sunlight, wind, or flowing water.
+
+Question: Why is clean water important?
+Answer: Clean water supports health, sanitation, food production, and the wellbeing of communities and ecosystems.
+
+Question: What is communication?
+Answer: Communication is the process of sharing information, ideas, or feelings between people or groups.
+
+Question: What makes an explanation clear?
+Answer: A clear explanation presents the main idea first, uses precise language, follows a logical order, and gives examples when helpful.
+
+Question: What should an assistant do when it is uncertain?
+Answer: It should state its uncertainty, avoid inventing details, and explain what evidence or information would help.
+
+Question: Why should AI outputs be reviewed?
+Answer: AI systems can make mistakes or produce biased or misleading content, so important outputs should be checked by people and reliable sources.
+
+Question: What is a limitation of a small language model?
+Answer: A small language model trained on limited data may have narrow knowledge, weak reasoning, and unreliable text generation.
+
+Question: What is the purpose of a training dataset?
+Answer: A training dataset provides examples from which a machine-learning model adjusts its parameters to learn patterns.
+
+Question: Why keep training and evaluation data separate?
+Answer: Keeping them separate helps measure performance on examples the model did not train on and reduces misleading evaluation results.
+
+Question: What is a reproducible experiment?
+Answer: A reproducible experiment records its data, settings, and procedure so another person can repeat it and compare results.
+
