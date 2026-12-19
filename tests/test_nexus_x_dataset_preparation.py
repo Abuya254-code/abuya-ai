@@ -33,8 +33,8 @@ class NexusXDatasetPreparationTests(unittest.TestCase):
                 return None
             with patch("nexus_x_v0_1.prepare_dataset.shutil.which", return_value="/usr/bin/tool"):
                 with patch("nexus_x_v0_1.prepare_dataset.subprocess.run", side_effect=fake_run):
-                    frames = extract_frames(video, root / "frames", frames=4)
-            self.assertEqual(len(frames), 4)
+                    frames = extract_frames(video, root / "frames", frames=8)
+            self.assertEqual(len(frames), 8)
             self.assertTrue(all(path.is_file() for path in frames))
 
     def test_manifest_paths_are_relative_and_prompt_is_trimmed(self):
@@ -52,9 +52,9 @@ class NexusXDatasetPreparationTests(unittest.TestCase):
             self.assertEqual(record["prompt"], "A bird flying")
             self.assertEqual(record["frames"][0], "frames/0.png")
 
-    def test_rejects_less_than_two_frames(self):
+    def test_rejects_non_eight_frame_clip(self):
         with self.assertRaises(ValueError):
-            extract_frames("unused.mp4", "unused", frames=1)
+            extract_frames("unused.mp4", "unused", frames=4)
 
 
 if __name__ == "__main__":
