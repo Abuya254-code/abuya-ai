@@ -28,6 +28,18 @@ This tiny prototype lets us verify the basic tensor architecture before
 attempting larger models. It is not realistic to train a high-quality
 two-minute video model on a phone.
 
+## V0.2 architecture experiment
+
+`model_v02.py` adds learned temporal-position embeddings and text-conditioned
+residual 3D blocks. The text condition modulates feature channels in each
+block, rather than being added only once at the initial seed. This gives the
+model a clearer mechanism for representing prompt information across the clip.
+
+V0.2 is a separate architecture from V0.1, so V0.1 checkpoints cannot be
+loaded into it. It is still untrained and outputs low-resolution tensors, not
+finished videos. The automated tests check tensor shape, value range and input
+validation; they do not establish visual quality or prompt understanding.
+
 ## Training, inference and evaluation
 
 The dataset manifest is JSON Lines. Each record contains a non-empty `prompt`
