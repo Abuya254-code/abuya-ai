@@ -22,6 +22,8 @@ jobs:
         run: pip install -r Requirement.txt
       - name: Compile API files
         run: python -m compileall -q main.py ai_engine.py voice_engine.py
+      - name: Test API endpoints
+        run: python -m unittest discover -s tests -v
       - name: Check voice API registration
         run: |
           python - <<'PY'
