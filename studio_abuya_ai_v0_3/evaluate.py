@@ -31,7 +31,7 @@ def main():
     losses = []
     with torch.no_grad():
         for _ in range(args.batches):
-            start = torch.randint(0, len(held_out) - block - 1, (1,)).item()
+            start = torch.randint(0, len(held_out) - block, (1,)).item()
             x = held_out[start:start + block].unsqueeze(0).to(device)
             y = held_out[start + 1:start + block + 1].unsqueeze(0).to(device)
             _, loss = model(x, y)
