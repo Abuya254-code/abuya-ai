@@ -30,6 +30,13 @@ class VideoPlanRequest(BaseModel):
     duration_seconds: int = Field(default=30, ge=15, le=120)
 
 
+class MusicBriefRequest(BaseModel):
+    idea: str = Field(min_length=1, max_length=1000)
+    genre: str = Field(default="Pop", pattern="^(Pop|Afrobeat|Hip-hop|Acoustic)$")
+    mood: str = Field(default="Uplifting", pattern="^(Uplifting|Peaceful|Energetic|Emotional)$")
+    duration_seconds: int = Field(default=120, ge=30, le=180)
+
+
 def build_video_plan(prompt: str, duration_seconds: int):
     titles = [
         "Opening shot", "Introduce the subject", "Build the story",
@@ -64,6 +71,30 @@ def build_video_plan(prompt: str, duration_seconds: int):
     return scenes
 
 
+def build_music_brief(idea: str, genre: str, mood: str, duration_seconds: int):
+    clean_idea = idea.strip()
+    return {
+        "title_idea": clean_idea[:80],
+        "concept": clean_idea,
+        "genre": genre,
+        "mood": mood,
+        "duration_seconds": duration_seconds,
+        "structure": [
+            {"section": "Intro", "purpose": "Introduce the musical atmosphere."},
+            {"section": "Verse 1", "purpose": "Introduce the song's main idea."},
+            {"section": "Chorus", "purpose": "Present a memorable original hook."},
+            {"section": "Verse 2", "purpose": "Develop the idea with new details."},
+            {"section": "Final chorus and outro", "purpose": "Resolve the song naturally."}
+        ],
+        "creative_direction": (
+            f"Create an original {genre} song with a {mood.lower()} mood, "
+            f"based on this idea: {clean_idea}. Use original melodies and lyrics."
+        ),
+        "audio_generation_connected": False,
+        "notice": "This endpoint prepares a song brief only. It does not create audio."
+    }
+
+
 @app.get("/")
 def home():
     return {
@@ -90,7 +121,7 @@ def health():
         "version": "0.5.0",
         "voice_service": "edge-tts adapter",
         "video_service": "scene planner only",
-        "music_service": "not connected"
+        "music_service": "song brief planner only"
     }
 
 
@@ -121,6 +152,19 @@ async def generate_voice(request: VoiceRequest):
         filename="abuya_voice.mp3",
         background=BackgroundTask(path.unlink, missing_ok=True),
         headers={"X-Abuya-Voice-Style": request.style}
+    )
+
+
+@app.post("/music/brief")
+def music_brief(request: MusicBriefRequest):
+    if not request.idea.strip():
+        raise HTTPException(status_code=422, detail="Song idea cannot be blank.")
+
+    return build_music_brief(
+        request.idea,
+        request.genre,
+        request.mood,
+        request.duration_seconds
     )
 
 
