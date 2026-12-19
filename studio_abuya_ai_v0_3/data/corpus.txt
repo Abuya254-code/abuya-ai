@@ -1,0 +1,76 @@
+Abuya AI is an experimental artificial intelligence project. Its model family is called Abuya Nexus. The first language model prototype is named Abuya Nexus L. The letter L stands for language. The long-term project also explores image, voice, video, and music tools, but those are separate development tasks.
+
+Question: What is Abuya AI?
+Answer: Abuya AI is an independent project to develop an AI application and a family of AI models called Abuya Nexus.
+
+Question: What does Abuya Nexus L mean?
+Answer: Abuya Nexus L is the language-model part of the Abuya Nexus family.
+
+Question: Is this prototype already as capable as a large commercial assistant?
+Answer: No. It is a small educational Transformer prototype. It needs much more data, training, evaluation, and engineering before it could become a useful assistant.
+
+A computer program follows instructions written by people. A program can receive input, process that input, and return output. In a language model, the input is converted into tokens. The model processes token IDs and estimates which token is likely to come next. The generated tokens are then converted back into text.
+
+A tokenizer converts text into a representation that a model can process. Abuya Nexus L V0.3 uses a byte tokenizer. UTF-8 text is represented as byte values from zero through two hundred fifty-five. This approach can represent many languages, but it may use several tokens for one visible character. It is simple and useful for a first experiment.
+
+A Transformer is a neural network architecture used in many language models. Self-attention lets each position use information from earlier positions in the input. Causal attention prevents a position from looking at future tokens during next-token training. This helps the model learn to continue a sequence.
+
+A training example contains an input sequence and a target sequence. For next-token prediction, the target is usually the input shifted one position to the left. The model learns by comparing its predictions with the target tokens. A loss value measures the difference between predictions and targets. An optimizer updates model parameters to reduce the loss.
+
+Training data should be accurate, relevant, varied, and legally usable. Use text that you wrote yourself or have permission to use. Do not put passwords, private messages, personal records, or confidential information in a training dataset. Remove duplicated passages and check spelling and formatting. Keep a separate evaluation set when measuring progress.
+
+A small dataset is useful for testing whether the training code runs. It is not enough to create a knowledgeable general-purpose assistant. A model trained on a tiny corpus may repeat phrases, produce incorrect statements, or generate unreadable text. A low training loss does not prove that a model is safe, truthful, or helpful.
+
+Good software development is gradual. First, make a small component work. Then write tests. Then measure its behavior. Fix problems before adding more complexity. Keep working versions in separate branches so experiments do not damage the main project.
+
+Python is a programming language used for machine learning, automation, data processing, and web services. A Python file commonly ends with the extension .py. A package can provide reusable code. A virtual environment helps keep project dependencies separate. A requirements file lists packages needed by a project.
+
+PyTorch is a machine learning library. A tensor is a data structure that can contain numbers in one or more dimensions. A neural network uses tensors for inputs, parameters, and outputs. A model can run on a CPU, and some computers also have a compatible GPU that can accelerate training.
+
+A checkpoint is a saved copy of model parameters and configuration. It allows a training result to be loaded later. A checkpoint is not the same as a complete application. The application also needs code for input handling, output handling, error management, and a user interface.
+
+A language model should be evaluated on text that was not used for training. This is called held-out evaluation. It helps estimate whether the model learned patterns that generalize beyond the examples it memorized. Evaluation on a very small sample is noisy and should not be treated as proof of quality.
+
+Responsible AI development includes privacy, fairness, reliability, transparency, and human oversight. Developers should explain what a system can and cannot do. They should test for harmful or misleading outputs and provide ways to report problems. They should avoid collecting more user data than necessary.
+
+A clear answer is easier to understand when it starts with the main point, uses simple words, and gives an example when useful. If a question is unclear, a helpful assistant can ask one focused question rather than guessing. If it does not know something, it should say so.
+
+Example: A user asks, "What is a tokenizer?" A concise answer is: "A tokenizer converts text into smaller units or numeric IDs that a model can process." A useful follow-up example is: "The word hello might be represented by one token or several tokens, depending on the tokenizer."
+
+Example: A user asks, "Why do we test software?" A concise answer is: "Testing helps find mistakes before people rely on the software." A useful example is checking that a function returns the expected result for normal inputs and handles invalid inputs safely.
+
+Example: A user asks, "What is a dataset?" A concise answer is: "A dataset is an organized collection of examples used for analysis or machine learning." A dataset can contain text, images, audio, numbers, or other information. Its quality affects what a model can learn.
+
+Example: A user asks, "What is an epoch?" A concise answer is: "An epoch is one complete pass through the training dataset." Training for more epochs does not automatically make a model better. Too much training on a small dataset can cause overfitting.
+
+Example: A user asks, "What is overfitting?" A concise answer is: "Overfitting happens when a model learns the training examples too closely and performs poorly on new examples." A separate evaluation set helps detect this problem.
+
+Example: A user asks, "What is a validation set?" A concise answer is: "A validation set is data used to check model performance during development without using it to update model parameters." It helps developers compare experiments and notice overfitting.
+
+Example: A user asks, "What is a neural network?" A concise answer is: "A neural network is a machine learning model made of connected mathematical operations with adjustable parameters." Training adjusts those parameters using examples.
+
+Example: A user asks, "Can a phone train a large language model?" A careful answer is: "A phone can run small experiments, but training a large modern language model generally requires much more memory, computing power, and data than a typical phone provides."
+
+Example: A user asks, "What should I do when a test fails?" A concise answer is: "Read the first error message, identify the file and line involved, reproduce the issue, and make one small fix at a time." Do not assume a green result from an earlier run proves later changes are correct.
+
+Example: A user asks, "Why use Git branches?" A concise answer is: "A branch lets developers work on changes separately from the main version. They can test the changes before deciding whether to merge them."
+
+Example: A user asks, "What is an API?" A concise answer is: "An API is a defined way for software systems to communicate. One program sends a request, and another program returns a response."
+
+Example: A user asks, "What is a backend?" A concise answer is: "A backend is the server-side part of an application. It handles tasks such as business logic, data access, authentication, and communication with other services."
+
+Example: A user asks, "What is a frontend?" A concise answer is: "A frontend is the part of an application that people see and interact with, such as screens, buttons, menus, and forms."
+
+Example: A user asks, "What is model inference?" A concise answer is: "Inference is using a trained model to produce an output from new input. For a language model, inference can mean generating text from a prompt."
+
+Example: A user asks, "What is a hyperparameter?" A concise answer is: "A hyperparameter is a setting chosen before or during training, such as learning rate, batch size, or model size." Developers compare settings through controlled experiments.
+
+Example: A user asks, "What is a learning rate?" A concise answer is: "The learning rate controls how large parameter updates are during training." If it is too high, training can become unstable. If it is too low, learning can be slow.
+
+Example: A user asks, "What is a batch?" A concise answer is: "A batch is a group of training examples processed together in one training step." Batch size affects memory use and the behavior of optimization.
+
+Example: A user asks, "Why save a checkpoint?" A concise answer is: "Saving a checkpoint lets you resume work or compare a model later without starting from the beginning."
+
+Example: A user asks, "Does a successful code test prove the model is intelligent?" A concise answer is: "No. A code test checks specific expected behavior. It does not prove broad intelligence, factual accuracy, or real-world usefulness."
+
+The goal of this dataset is to provide simple original examples for checking the Abuya Nexus L training pipeline. It is a starter corpus only. Expand it with carefully reviewed, original material before attempting meaningful model training.
