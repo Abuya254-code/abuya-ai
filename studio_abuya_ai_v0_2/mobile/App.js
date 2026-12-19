@@ -26,7 +26,7 @@ async function postJson(endpoint, payload) {
   if (!API_BASE_URL.trim()) {
     throw new Error("Backend URL is not configured yet. Add your deployed HTTPS API address in API_BASE_URL.");
   }
-  const response = await fetch(`${API_BASE_URL.replace(/\\/$/, "")}${endpoint}`, {
+  const response = await fetch(`${API_BASE_URL.replace(/\/$/, "")}${endpoint}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload)
