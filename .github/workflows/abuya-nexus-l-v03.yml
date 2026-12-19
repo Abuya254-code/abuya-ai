@@ -31,7 +31,9 @@ jobs:
           routes = {route.path for route in app.routes}
           assert "/voice/styles" in routes
           assert "/voice/generate" in routes
-          print("Abuya Nexus V API routes registered.")
+          assert "/video/plan" in routes
+          assert "/music/brief" in routes
+          print("Abuya Nexus V, X and M API routes registered.")
           PY
       - name: Compile language model files
         run: python -m compileall -q studio_abuya_ai_v0_3
