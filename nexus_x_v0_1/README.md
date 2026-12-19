@@ -28,12 +28,41 @@ This tiny prototype lets us verify the basic tensor architecture before
 attempting larger models. It is not realistic to train a high-quality
 two-minute video model on a phone.
 
+## Training, inference and evaluation
+
+The dataset manifest is JSON Lines. Each record contains a non-empty `prompt`
+string and a `frames` array with exactly eight image paths relative to the
+manifest file. Use only video frames you own or are licensed to use. See
+`data/README.md` for the format and audit command.
+
+Train a small experiment after preparing a manifest:
+
+```bash
+python nexus_x_v0_1/train.py --manifest nexus_x_v0_1/data/train.jsonl --steps 100
+```
+
+Export model frames from a trained checkpoint:
+
+```bash
+python nexus_x_v0_1/infer.py --checkpoint nexus_x_v0_1/checkpoints/nexus_x_v0_1.pt --prompt "A red kite flying over a green field" --output nexus_x_output
+```
+
+Evaluate on a separate held-out manifest (not the training clips):
+
+```bash
+python nexus_x_v0_1/evaluate.py --checkpoint nexus_x_v0_1/checkpoints/nexus_x_v0_1.pt --manifest nexus_x_v0_1/data/validation.jsonl
+```
+
+The evaluator reports pixel MAE, temporal-difference MAE and PSNR. These
+metrics help compare experiments on the same validation clips; they do not
+prove that a video looks realistic or follows its prompt.
+
 ## Next milestones
 
-1. Add a documented video dataset format and data validation.
-2. Implement a small training loop and temporal consistency objective.
-3. Train and evaluate on a tiny, permitted sample dataset.
-4. Measure quality and resource needs before scaling.
+1. Prepare a small, permitted train/validation dataset.
+2. Run a tiny training experiment and record the hardware/time requirements.
+3. Compare checkpoints on the same held-out validation clips.
+4. Improve temporal coherence and prompt conditioning based on evidence.
 5. Add video encoding/export only after the model can produce meaningful clips.
 
 Do not describe Nexus X as generating real videos until trained weights produce
