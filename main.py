@@ -1,4 +1,5 @@
 import asyncio
+import os
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
@@ -12,7 +13,7 @@ from voice_engine import VOICE_PRESETS, create_speech_file
 app = FastAPI(
     title="Abuya AI",
     description="Independent AI research and development platform",
-    version="0.5.0"
+    version="0.6.0"
 )
 
 
@@ -99,7 +100,7 @@ def build_music_brief(idea: str, genre: str, mood: str, duration_seconds: int):
 def home():
     return {
         "name": "Abuya AI",
-        "version": "0.5.0",
+        "version": "0.6.0",
         "status": "online"
     }
 
@@ -120,7 +121,7 @@ def health():
         "project": "Abuya AI",
         "version": "0.5.0",
         "voice_service": "edge-tts adapter",
-        "video_service": "scene planner only",
+        "video_service": "provider not configured",
         "music_service": "song brief planner only"
     }
 
@@ -165,6 +166,26 @@ def music_brief(request: MusicBriefRequest):
         request.genre,
         request.mood,
         request.duration_seconds
+    )
+
+
+@app.get("/video/status")
+def video_status():
+    configured = bool(os.getenv("ABUYA_VIDEO_API_KEY"))
+    return {
+        "provider_configured": configured,
+        "provider": os.getenv("ABUYA_VIDEO_PROVIDER", "none") if configured else None,
+        "generation_available": False,
+        "maximum_project_duration_seconds": 120,
+        "notice": "A provider adapter and valid server-side API key are required before real video generation can be enabled."
+    }
+
+
+@app.post("/video/generate")
+def video_generate():
+    raise HTTPException(
+        status_code=503,
+        detail="Real video generation is not connected yet. The scene planner is available, but no provider has been configured."
     )
 
 
