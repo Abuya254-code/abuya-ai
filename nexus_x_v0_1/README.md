@@ -50,6 +50,16 @@ python nexus_x_v0_1/prepare_dataset.py --video path/to/your_clip.mp4 --prompt "A
 
 The tool saves PNG frames under `nexus_x_v0_1/data/frames/clip_001` and appends a record to `nexus_x_v0_1/data/train.jsonl`. Change `--output-dir` for each new clip so existing frames are not overwritten. Describe the clip accurately, inspect the extracted frames, and run the dataset audit before training. Keep validation clips in a separate manifest and do not put the same clip in both training and validation sets.
 
+### Held-out validation during V0.2 training
+
+Prepare a second manifest containing different clips from the training set, for example `nexus_x_v0_1/data/validation.jsonl`. Then run:
+
+```bash
+python nexus_x_v0_1/train_v02.py --manifest nexus_x_v0_1/data/train.jsonl --validation-manifest nexus_x_v0_1/data/validation.jsonl --steps 100 --eval-every 10
+```
+
+The trainer checks that the manifests do not reference the same frame files and reports pixel MAE and temporal-difference MAE at the requested interval. It stores the best observed validation metrics in checkpoint metadata, while saving the final model weights. These are low-level frame diagnostics, not proof that the generated clip is realistic or follows its prompt. Use distinct source clips for training and validation; the overlap check cannot detect two different files copied from the same original clip.
+
 ## V0.2 training and inference
 
 V0.2 has its own training and inference entry points. It uses the same JSONL
