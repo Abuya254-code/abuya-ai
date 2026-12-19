@@ -30,8 +30,8 @@ def probe_duration(video_path):
 
 def extract_frames(video_path, output_dir, frames=8):
     """Extract exactly the requested number of RGB PNG images."""
-    if frames < 2:
-        raise ValueError("At least two frames are required.")
+    if frames != 8:
+        raise ValueError("Nexus X V0.2 currently requires exactly 8 frames per clip.")
     if shutil.which("ffmpeg") is None or shutil.which("ffprobe") is None:
         raise RuntimeError("Both ffmpeg and ffprobe must be installed and on PATH.")
 
@@ -44,7 +44,7 @@ def extract_frames(video_path, output_dir, frames=8):
     saved = []
 
     for index in range(frames):
-        timestamp = duration * index / (frames - 1)
+        timestamp = duration * (index + 0.5) / frames
         destination = output_dir / f"frame_{index:04d}.png"
         subprocess.run(
             [
