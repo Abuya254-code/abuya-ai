@@ -18,6 +18,26 @@ const models = [
 ];
 const durations = [15, 30, 60, 90, 120];
 
+// Set this to the deployed Abuya AI backend URL before testing on a phone.
+// Example format: https://your-api-host.example
+const API_BASE_URL = ""; 
+
+async function postJson(endpoint, payload) {
+  if (!API_BASE_URL.trim()) {
+    throw new Error("Backend URL is not configured yet. Add your deployed HTTPS API address in API_BASE_URL.");
+  }
+  const response = await fetch(`${API_BASE_URL.replace(/\\/$/, "")}${endpoint}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    throw new Error(data.detail || `Request failed (${response.status}).`);
+  }
+  return data;
+}
+
 function makeScenePlan(prompt, totalSeconds) {
   const count = Math.ceil(totalSeconds / 8);
   const titles = [
@@ -54,21 +74,62 @@ export default function App() {
   const [songIdea, setSongIdea] = useState("");
   const [songGenre, setSongGenre] = useState("Pop");
   const [songMood, setSongMood] = useState("Uplifting");
-  const [songStatus, setSongStatus] = useState("Music generation is not connected yet.");
+  const [songStatus, setSongStatus] = useState("Song brief planner is ready to connect.");
+  const [videoLoading, setVideoLoading] = useState(false);
+  const [songLoading, setSongLoading] = useState(false);
 
   const plannedSeconds = useMemo(
     () => scenes.reduce((sum, scene) => sum + scene.seconds, 0),
     [scenes]
   );
 
-  function createPlan() {
+  async function createPlan() {
     if (!prompt.trim()) {
       setStatus("Write a video idea first.");
       return;
     }
-    const nextScenes = makeScenePlan(prompt, duration);
-    setScenes(nextScenes);
-    setStatus("Scene outline created. Video generation is not connected yet.");
+    setVideoLoading(true);
+    setStatus("Sending your video idea to Abuya AI...");
+    try {
+      const data = await postJson("/video/plan", {
+        prompt: prompt.trim(),
+        duration_seconds: duration
+      });
+      const nextScenes = data.scenes.map(scene => ({
+        id: scene.scene_number,
+        title: scene.title,
+        seconds: scene.duration_seconds,
+        description: scene.description
+      }));
+      setScenes(nextScenes);
+      setStatus(`Backend created ${data.scene_count} scenes. Video file generation is not connected yet.`);
+    } catch (error) {
+      setStatus(error.message || "Could not reach the Abuya AI backend.");
+    } finally {
+      setVideoLoading(false);
+    }
+  }
+
+  async function prepareSong() {
+    if (!songIdea.trim()) {
+      setSongStatus("Describe your song idea first.");
+      return;
+    }
+    setSongLoading(true);
+    setSongStatus("Preparing your song brief...");
+    try {
+      const data = await postJson("/music/brief", {
+        idea: songIdea.trim(),
+        genre: songGenre,
+        mood: songMood,
+        duration_seconds: 120
+      });
+      setSongStatus(`Song brief prepared: ${data.genre}, ${data.mood}. Audio generation is not connected yet.`);
+    } catch (error) {
+      setSongStatus(error.message || "Could not reach the Abuya AI backend.");
+    } finally {
+      setSongLoading(false);
+    }
   }
 
   return (
@@ -127,8 +188,8 @@ export default function App() {
               ))}
             </View>
 
-            <TouchableOpacity style={styles.primaryButton} onPress={createPlan}>
-              <Text style={styles.primaryButtonText}>Create scene plan</Text>
+            <TouchableOpacity style={styles.primaryButton} onPress={createPlan} disabled={videoLoading}>
+              <Text style={styles.primaryButtonText}>{videoLoading ? "Creating plan..." : "Create scene plan"}</Text>
             </TouchableOpacity>
             <Text style={styles.status}>{status}</Text>
 
@@ -194,8 +255,8 @@ export default function App() {
                 </TouchableOpacity>
               ))}
             </View>
-            <TouchableOpacity style={styles.primaryButton} onPress={() => setSongStatus(songIdea.trim() ? "Your song brief is prepared. Connect a music-generation service to create the track." : "Describe your song idea first.")}>
-              <Text style={styles.primaryButtonText}>Prepare song request</Text>
+            <TouchableOpacity style={styles.primaryButton} onPress={prepareSong} disabled={songLoading}>
+              <Text style={styles.primaryButtonText}>{songLoading ? "Preparing..." : "Prepare song request"}</Text>
             </TouchableOpacity>
             <Text style={styles.status}>{songStatus}</Text>
             <Text style={styles.note}>Music generation and audio export are not connected yet. We will use original song content.</Text>
