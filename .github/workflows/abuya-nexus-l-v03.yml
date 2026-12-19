@@ -24,7 +24,7 @@ jobs:
         run: pip install -r nexus_x_v0_1/requirements.txt
       - name: Compile API files
         run: python -m compileall -q main.py ai_engine.py voice_engine.py
-      - name: Test API endpoints
+      - name: Run API and Nexus X unit tests
         run: python -m unittest discover -s tests -v
       - name: Check voice API registration
         run: |
