@@ -10,8 +10,12 @@ import torch
 import torch.nn.functional as F
 from torch.utils.data import DataLoader
 
-from dataset import NexusXVideoDataset
-from infer import load_generator
+try:
+    from .dataset import NexusXVideoDataset
+    from .infer import load_generator
+except ImportError:  # Support direct execution from this folder.
+    from dataset import NexusXVideoDataset
+    from infer import load_generator
 
 
 def calculate_metrics(prediction, target):
