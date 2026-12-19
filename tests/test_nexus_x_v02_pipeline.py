@@ -7,7 +7,7 @@ import torch
 
 from nexus_x_v0_1.infer_v02 import encode_prompt, load_generator_v02
 from nexus_x_v0_1.model_v02 import AbuyaNexusXv02
-from nexus_x_v0_1.train_v02 import train_step
+from nexus_x_v0_1.train_v02 import train_step, validate_model
 
 
 class NexusXV02PipelineTests(unittest.TestCase):
@@ -48,6 +48,15 @@ class NexusXV02PipelineTests(unittest.TestCase):
             }, path)
             with self.assertRaises(ValueError):
                 load_generator_v02(path, torch.device("cpu"))
+
+    def test_validation_reports_finite_metrics_and_sets_eval_mode(self):
+        model = AbuyaNexusXv02(frames=2, height=8, width=8)
+        tokens = torch.randint(1, 257, (1, 12))
+        target = torch.zeros(1, 2, 3, 8, 8)
+        metrics = validate_model(model, [(tokens, target)], torch.device("cpu"))
+        self.assertFalse(model.training)
+        self.assertEqual(set(metrics), {"pixel_mae", "temporal_difference_mae"})
+        self.assertTrue(all(torch.isfinite(torch.tensor(v)) for v in metrics.values()))
 
     def test_prompt_encoder_truncates_and_pads(self):
         tokens = encode_prompt("abc", max_tokens=8)
